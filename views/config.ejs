@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Cấu Hình Hệ Thống &amp; Chẩn Đoán (Doctor)</h1>
+    <p class="subtitle">Giá trị API key được ẩn hoàn toàn vì lý do bảo mật. Nguồn tin được khai báo trong <code>config/sources.yaml</code>.</p>
+  </div>
+</div>
+
+<section class="card">
+  <h2>Kiểm tra tình trạng hệ thống</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Trạng thái</th>
+          <th>Chi tiết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% checks.forEach(function(chk) { %>
+        <tr>
+          <td><strong><%= chk.name %></strong></td>
+          <td>
+            <% if (chk.status === 'ok') { %>
+              <span class="badge badge-ok">OK</span>
+            <% } else if (chk.status === 'warning') { %>
+              <span class="badge badge-warn">WARNING</span>
+            <% } else { %>
+              <span class="badge badge-err">ERROR</span>
+            <% } %>
+          </td>
+          <td><%= chk.detail %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grid grid-2">
+  <div class="card">
+    <h3>Tham số hiện tại (đã ẩn bí mật)</h3>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <% Object.entries(config_summary).forEach(function([k, v]) { %>
+          <tr>
+            <td><code><%= k %></code></td>
+            <td><%= v %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cấu hình AI Agent &amp; Nguồn dữ liệu</h3>
+    <ol>
+      <li>API key được quản lý an toàn qua biến môi trường (<strong>Settings &gt; Secrets</strong>).</li>
+      <li>Chọn model AI trực tiếp trên Dashboard hoặc Báo cáo: <code>gemini-4-hydrogen</code> (Gemini Flash — khuyến nghị) hoặc <code>gemini-3.1-flash-lite</code>.</li>
+      <li>Mở <code>config/sources.yaml</code> để bật/tắt nguồn, thêm RSS feed hoặc chỉnh <code>max_articles</code>, <code>lookback_hours</code>.</li>
+      <li>Bật tùy chọn <code>X_BEARER_TOKEN</code> hoặc <code>CRYPTOQUANT_API_KEY</code> nếu sử dụng các connector tương ứng.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Danh sách nguồn khai báo trong <code>config/sources.yaml</code></h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên nguồn</th>
+          <th>Nhóm</th>
+          <th>Connector</th>
+          <th>Env Key</th>
+          <th>Trạng thái</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% sources.forEach(function(src) { %>
+        <tr>
+          <td><code><%= src.id %></code></td>
+          <td><strong><%= src.name %></strong></td>
+          <td><%= src.group %></td>
+          <td><code><%= src.connector %></code></td>
+          <td><code><%= src.api_key_env || '-' %></code></td>
+          <td>
+            <% if (src.status === 'ready') { %>
+              <span class="badge badge-ok">ready</span>
+            <% } else if (src.status === 'disabled') { %>
+              <span class="badge badge-muted">disabled</span>
+            <% } else if (src.status === 'missing_credentials') { %>
+              <span class="badge badge-warn">missing_credentials</span>
+            <% } else { %>
+              <span class="badge badge-err">unsupported</span>
+            <% } %>
+          </td>
+          <td class="subtitle"><%= src.notes || src.note %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

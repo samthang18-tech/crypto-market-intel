@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : 'Local Crypto Market Intelligence' %></title>
+  <meta name="description" content="Manual-trigger crypto market intelligence engine prioritizing BTC, ETH, and macro catalysts with multi-layer deduplication, NLP triage, and Gemini structured impact reports." />
+  <meta property="og:title" content="Local Crypto Market Intelligence" />
+  <meta property="og:description" content="Manual-trigger crypto market intelligence engine prioritizing BTC, ETH, and macro catalysts with multi-layer deduplication, NLP triage, and Gemini structured impact reports." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span>Crypto Market Intel</span>
+        <span class="brand-pill">Local • Manual Only</span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="<%= active_nav === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+        <a href="/reports" class="<%= active_nav === 'reports' ? 'active' : '' %>">Báo cáo</a>
+        <a href="/history" class="<%= active_nav === 'history' ? 'active' : '' %>">Lịch sử quét</a>
+        <a href="/articles" class="<%= active_nav === 'articles' ? 'active' : '' %>">Kho bài viết</a>
+        <a href="/config" class="<%= active_nav === 'config' ? 'active' : '' %>">Cấu hình &amp; Doctor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">

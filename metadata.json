@@ -1,0 +1,8 @@
+{
+  "name": "Local Crypto Market Intelligence",
+  "description": "Manual-trigger crypto market intelligence engine prioritizing BTC, ETH, and macro catalysts with multi-layer deduplication, NLP triage, and Gemini structured impact reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
